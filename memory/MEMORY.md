@@ -13,7 +13,7 @@
 <!-- COMPILE:DIRECTORY_MAP:BEGIN -->
 - `people/` — strategic relationship context (1 files)
 - `projects/` — active and historical projects (1 files)
-- `concepts/` — cross-cutting patterns, 5 clusters (5 files)
+- `concepts/` — cross-cutting patterns, 5 clusters (6 files)
 - `decisions/` — append-only dated decisions (3 files)
 - `feedback/` — operational rules (1 files)
 - `reference/` — external pointers + lookup tables (1 files)

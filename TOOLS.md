@@ -18,8 +18,9 @@
 - [Structural defenses beat rule additions for fixing model failure modes](memory/concepts/strategic-hygiene/structural-defense-over-rules.md)
 - [Wikilink three-filter discipline (manual edges need the same rigor as auto-inference)](memory/concepts/strategic-hygiene/wikilink-three-filters.md)
 
-### Client Patterns (0)
+### Client Patterns (1)
 
+- [Minimum-viable memory system for a client repo](memory/concepts/client-patterns/minimum-viable-memory-system.md)
 
 ### Tool Gotchas (1)
 
