@@ -1,0 +1,30 @@
+#!/bin/sh
+# Pre-commit hook for typed-wiki.
+#
+# Install:
+#   cp pre-commit.example .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+#
+# Behavior:
+#   - If a synthesis file (CONTEXT.md / TOOLS.md / POSTURE.md / memory/MEMORY.md) is staged,
+#     run `orchestrator-compile.py --check` to refuse the commit on COMPILE-marker drift.
+#   - If the script is missing, exit 0 (graceful degrade — never block a commit on missing tooling).
+
+# Detect the script. Override by setting ORCHESTRATOR_COMPILE_SCRIPT in your env.
+SCRIPT="${ORCHESTRATOR_COMPILE_SCRIPT:-orchestrator-compile.py}"
+
+# Graceful degrade: if the script is not present, do nothing.
+if [ ! -f "$SCRIPT" ]; then
+    exit 0
+fi
+
+# Only fire when a synthesis file is staged.
+if git diff --cached --name-only | grep -qE '^(CONTEXT\.md|TOOLS\.md|POSTURE\.md|memory/MEMORY\.md)$'; then
+    if ! python "$SCRIPT" --check >/dev/null 2>&1; then
+        echo "pre-commit: orchestrator-compile --check reports drift."
+        echo "Run 'python $SCRIPT' to regenerate, then re-stage." >&2
+        exit 1
+    fi
+fi
+
+exit 0

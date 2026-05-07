@@ -1,0 +1,53 @@
+# orchestrator-compile.py — config file
+#
+# Copy to orchestrator.toml (or set ORCHESTRATOR_CONFIG_FILE=/path/to/your.toml)
+# and fill in the paths for your tree. Every field has an env-var fallback.
+#
+# Resolution order (top wins):
+#   1. ORCHESTRATOR_MEMORY_DIR / ORCHESTRATOR_PROJECT_ROOT env vars
+#   2. orchestrator.toml in the current working directory
+#   3. orchestrator.toml at the path given by ORCHESTRATOR_CONFIG_FILE
+#   4. Defaults: ./memory and ./ relative to the script
+
+[paths]
+# Where the typed-wiki tree lives (people/, projects/, decisions/, ...).
+memory_dir = "./memory"
+
+# The project root. Synthesis files (CONTEXT.md, TOOLS.md, POSTURE.md) live here.
+# Often the same directory as memory_dir's parent; sometimes separate.
+project_root = "./"
+
+[outputs]
+# Files containing COMPILE markers that get regenerated from the typed nodes.
+# Each entry is "logical name" = "absolute or project-root-relative path".
+# Comment out any line you do not use.
+context_md = "CONTEXT.md"
+tools_md = "TOOLS.md"
+posture_md = "POSTURE.md"
+memory_md = "memory/MEMORY.md"
+
+[schema]
+# Required frontmatter fields on every node, regardless of type.
+required_common = ["name", "description", "type"]
+
+# Excluded directories (relative to memory_dir). Skipped during discover.
+exclude_dirs = ["_archive", "_drafts", "raw"]
+
+# Concept clusters. concepts/ subdirectories that are part of the active load path.
+# Add or remove cluster names as your taxonomy evolves.
+clusters = [
+  "collaboration",
+  "parallel-workflows",
+  "strategic-hygiene",
+  "client-patterns",
+  "tool-gotchas",
+]
+
+[schema.type_required]
+# Type-specific required fields. Layered on top of required_common.
+person = ["role", "relationship"]
+project = ["status"]
+concept = ["cluster"]
+decision = ["date"]
+feedback = ["applies_to"]
+reference = []

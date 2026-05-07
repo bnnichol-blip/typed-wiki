@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+> This file is auto-loaded at session start. Keep it short. It is a pointer file. Auto-loaded surfaces tell Claude what binds its behavior. On-demand reads cover everything else.
+
+## How this repo works
+
+This is a typed-wiki memory tree. Six typed directories live under `memory/`:
+
+- `people/` — relationships
+- `projects/` — active and historical projects
+- `concepts/{cluster}/` — cross-cutting patterns
+- `decisions/` — append-only dated direction-changes
+- `feedback/` — operational rules
+- `reference/` — external pointers and lookup tables
+
+Every node has YAML frontmatter (`name`, `description`, `type` required) and a body. Wikilinks (`[[slug]]`) are first-class structural edges.
+
+## What you (Claude) read at session start
+
+1. This file (CLAUDE.md), auto-loaded.
+2. Optionally: `CONTEXT.md`, `TOOLS.md`, `POSTURE.md` — auto-loaded synthesis surfaces if they exist.
+3. On-demand: any node by name or by following a wikilink.
+
+Auto-loaded surfaces have COMPILE marker sections. Sections bracketed by `<!-- COMPILE:NAME:BEGIN/END -->` regenerate from typed nodes on compile. Hand-edits inside markers get overwritten. To change those sections, edit the source nodes.
+
+## What you do not do
+
+Three disciplines hold the substrate stable.
+
+**Do not infer relationships from body text.** Edges come from frontmatter (`key_contacts`, `supersedes`, `key_threads`, `origin`) or from explicit wikilinks. Body-text mentions do not create edges.
+
+**Do not edit a prior decision's body.** When the direction changes, write a new dated decision in `decisions/YYYY-MM-DD-{topic}.md` and add `superseded_by: [new-slug]` to the prior decision's frontmatter. The old body stays as the historical record.
+
+**Do not add a wikilink that fails the three filters.** Before writing `[[slug]]`, check three things. The relationship is factually true. The edge encodes a structural step in graph navigation. Removing it would meaningfully degrade the graph's ability to answer questions.
+
+## When to compile
+
+After adding or editing any node:
+
+```
+python orchestrator-compile.py --lint    # schema check
+python orchestrator-compile.py           # regenerate compiled views
+```
+
+A pre-commit hook can run `--check` on staged synthesis files. See `pre-commit.example` at the repo root.
+
+## More
+
+The pattern is documented in full at `docs/typed-wiki.md` (or wherever the operator linked it).
+
+The repo upstream lives at https://github.com/bnnichol-blip/typed-wiki — fork as you like, the pattern is yours.
